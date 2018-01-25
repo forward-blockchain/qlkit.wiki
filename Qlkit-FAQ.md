@@ -1,5 +1,3 @@
-QA text here
-
 # When a Qlkit Transaction is Executed, What Parts of My UI Will Rerender? Will the Server Get Queried Again?
 
 If we run a transaction such as `(ql/transact! [:todo/new! {:text "Wash dishes"}])` there are some subtleties in how data is refreshed and how the UI is rerendered. Let's walk through these subtleties:
@@ -86,3 +84,14 @@ We therefore need to modify this parser as follows:
 ```
 
 We have now closed the circle: The context that was added to the query as it is parsed has now become available to  the parsers that are processing transactions that originate from components that reside in this context!
+
+# Does Qlkit Support Automatic Normalization of Client State, Like Om Next?
+
+No, in qlkit you are responsible for performing your own normalization. However, we have expanded the parsing functionality so that it is easier normalize messages returned by the server, with our `sync` persing functionality.
+
+# Does Qlkit Have a `set-query` Command for Updating Component Queries at Runtime?
+
+No: You can roughly think of component queries in qlkit like "types" in a statically compiled language: They all have to be declared up front, even if the app never makes use of certain types (because the user never interacts with certain use paths in the app).
+In qlkit, there is no way to dynamically change the query for a component after initialization, even if it's children change.
+_A component needs to anticipate all the possible types of children it may have_, and the parsers are free to NOT fetch data if the relevant children don't make sense in the application's context.
+The key to building apps in this model is "Keep components stupid, put all the smarts in the parsers" all business rules belong in the parsers, then the parsers hand over heavily-massaged data to "dumb components."
