@@ -98,3 +98,7 @@ In qlkit, there is no way to dynamically change the query for a component after 
 _A component needs to anticipate all the possible types of children it may have_, and the parsers are free to NOT fetch data if the relevant children don't make sense in the application's context.
 
 The key to building apps in this model is "Keep components stupid, put all the smarts in the parsers" all business rules belong in the parsers, then the parsers hand over heavily-massaged data to "dumb components."
+
+# Does Qlkit Support Query Links/Idents, ala Om Next?
+
+**No**, since qlkit provides a rich mechanism for maintaining query context via autoparamterization, and since query parsers can contain arbitrary code to pull information out of a top-level state context when needed, we decided not to implement this functionality.
