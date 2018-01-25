@@ -2,4 +2,4 @@ QA text here
 
 # Rendering
 
-# Autoparamterization
+# What is Autoparameterization?
