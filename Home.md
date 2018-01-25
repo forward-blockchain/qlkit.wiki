@@ -1,1 +1,0 @@
-Qlkit FAQ
