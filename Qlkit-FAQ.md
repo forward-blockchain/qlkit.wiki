@@ -1,6 +1,14 @@
 QA text here
 
-# Rendering
+# When a Qlkit Transaction is Executed, What Parts of My UI Will Rerender? Will the Server Get Queried Again?
+
+## Understanding The Rerendering Workflow for a Transaction
+
+If we run a transaction such as `(ql/transact! [:todo/new! {:text "Wash dishes"}])` there are some subtleties in how data is refreshed and how the UI is rerendered. Let's walk through these subtleties:
+
+1. *All immediate client state changes are guaranteed to be rerendered in the UI*: Our mutation handler for `:todo/new!` will likely modify local state. Qlkit will always force a refresh of the entire UI as soon as the mutations are completed to make sure these state changes are all reflected in the UI.
+2. *If a transaction could potentially invalidate additional data after being sent to the server, you can request additional server data fetches inside the transaction*: For instance, suppose the server for a todo app calculates a special "progress" number that is displayed in the UI and may change in value when a new todo item is added- In that case, we could write our transaction as `(ql/transact! [:todo/new! {:text "Wash dishes"}] [:todo/progress])` which essentially says "Send a message to the server to add a new todo item, then tell the server to send back the latest progress." These two query terms will be sent to the server in a single message, but the server will process the individual terms serially: i.e. it will only calculate the progress _after_ the new todo item has been added.
+3. *If a transaction is created in the context of a specific component, that component will automatically refetch data from the server as part of the transaction*: In the majority of the cases, when a remote mutation requires data to be refetched, that data relates to the qlkit component that triggered the transaction. Because of this, qlkit will automatically enhance any transaction fired from within a specific component to also fetch all data relating to that component. For instance, let's say we have a simple "Counter" component that has a component query of `[[:count/value]]` and the user clicks on the component to increase the count with the transaction `(ql/transact! [:count/increase!])`. In that case, qlkit will automatically enhance this transaction as if it was `(ql/transact! [:count/increase!] [:count/value])`- This means that if the counter value is managed by the server the value will be automatically refetched. In short, this means that that you usually don't need to explicitly refetch data as described in #2. 
 
 # What is Autoparameterization?
 When a qlkit component generates a transaction, the transaction needs to somehow know about the precise identity of the component it originated from: After all, there may be many similar components appearing on a web page. The traditional way to handle this in most web development frameworks is to have a component track its own identity and pass this as an argument for any transaction that is generated.
