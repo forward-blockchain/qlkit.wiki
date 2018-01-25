@@ -2,8 +2,6 @@ QA text here
 
 # When a Qlkit Transaction is Executed, What Parts of My UI Will Rerender? Will the Server Get Queried Again?
 
-## Understanding The Rerendering Workflow for a Transaction
-
 If we run a transaction such as `(ql/transact! [:todo/new! {:text "Wash dishes"}])` there are some subtleties in how data is refreshed and how the UI is rerendered. Let's walk through these subtleties:
 
 1. *All immediate client state changes are guaranteed to be rerendered in the UI*: Our mutation handler for `:todo/new!` will likely modify local state. Qlkit will always force a refresh of the entire UI as soon as the mutations are completed to make sure these state changes are all reflected in the UI.
