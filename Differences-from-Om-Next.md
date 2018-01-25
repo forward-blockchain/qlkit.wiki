@@ -1,3 +1,5 @@
+Besides using a [different graph query language](https://github.com/forward-blockchain/qlkit/wiki/The-Qlkit-Graph-Query-Language), qlkit is a brand new codebase that adopts similar design principles as Om Next. However, here are some differences that are worth noting. 
+
 # Render function HTML syntax
 
 `qlkit-renderer` (if you choose to use our rendering library) returns HTML in the form as an edn data structure, similar to clojure [hiccup](https://github.com/weavejester/hiccup):
