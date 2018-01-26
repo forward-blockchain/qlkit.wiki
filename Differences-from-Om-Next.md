@@ -31,7 +31,9 @@ One additional convenience feature in Qlkit is that html styles can be specified
 
 Qlkit accomplishes this by recognizing all legal `style` attributes and automatically moving those into the style declaration- So don't define attributes for your custom components that mirror legal CSS attributes (i.e. avoid attribute names like `color` or `left` or `width`, which probably are bad names for custom attributes anyway, precisely because they can be confused for CSS attributes.) If you absolutely HAVE TO refer to a mirroring attribute, simply declare the attribute as a string and it will not be treated as a CSS attribute (i.e. use `"width"` instead of `:width`)
 
-As discussed, the output of a renderer should be a pure edn data structure, which is desirable for easy unit testing. The only exception is DOM event handlers, which are declared as functions. When a DOM element keyword is namespaced it is assumed to be a user-declared component via the `ql/component` macro: This means that a keyword like `:foo/Bar` is assumed to be a user-defined component- Note that the `ql/component` macro also will define a symbol `Bar` and set it equal to `:foo/Bar`, for convenience.
+_(One other small feature: keyword attribute values are turned into strings: i.e. you can write `{:color :red}` instead of `{:color "red"}`)_
+
+As discussed, the output of a renderer should be a pure edn data structure, which is desirable for easy unit testing. The only exception is DOM event handlers, which are declared as functions. When a DOM element keyword is namespaced it is assumed to be a user-declared component via the `ql/defcomponent` macro: This means that a keyword like `:foo/Bar` is assumed to be a user-defined component- Note that the `ql/component` macro also will define a symbol `Bar` and set it equal to `:foo/Bar`, for convenience.
 
 Qlkit does not distinguish between computed attributes and "props" as OmNext does. Instead, all attributes can be passed to the child, such as `[MyComponent {:color "blue" :computed-value 3423}]`. (OmNext distinguishes between these two types of "attributes" for optimization reasons, but qlkit prioritizes simplicity over performance.)
 
