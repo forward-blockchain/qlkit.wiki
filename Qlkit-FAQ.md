@@ -124,7 +124,9 @@ You should "lift" the search parameter into the global client state, breaking th
 
 ### If the query will be satisfied by the **Client Application State**
 
-You can either use the same technique as for the server (i.e. have a specific global state value to hold the search term, then have a client-side parser for something like `:widget/by-search-param` which filters the data based on whetever the search term is) Or, you use can use a _brute force_ approach: Simply have the component fetch all the things and then you can filter them right inside the rendering function (optimally with memoization) which shouldn't be unreasonable, given that the client state is only going to have a limited amount of stuff in it anyway.
+You can either use the same technique as for the server (i.e. have a specific global state value to hold the search term, then have a client-side parser for something like `:widget/by-search-param` which filters the data based on whetever the search term is)
+
+Or, you use can use a _brute force_ approach: Simply have the component fetch all the things and then you can filter them right inside the rendering function (optimally with memoization) which shouldn't be unreasonable, given that the client state is only going to have a limited amount of stuff in it anyway.
 
 ![Fetch all the things](https://memegenerator.net/img/instances/500x/81183593/fetch-all-the-things.jpg) 
 
