@@ -103,7 +103,7 @@ The key to building apps in this model is "Keep components stupid, put all the s
 
 **No**, since qlkit provides a rich mechanism for maintaining query context via autoparamterization, and since query parsers can contain arbitrary code to pull information out of a top-level state context when needed, we decided not to implement this functionality.
 
-# If qlkit queries are static, how do you do routing?
+# If Qlkit Queries are Static, How Do You do Routing?
 
 We are working on providing guidance on this (see https://github.com/forward-blockchain/qlkit/issues/2)
 The short answer is that your top-level component should have a union query of all routes, then you "put the brains in the parsers" so they only populate the parts of the query that are needed at any time. This is identical to the approach outlined here in the section "Routing with Union Queries": https://anmonteiro.com/2016/02/routing-in-om-next-a-catalog-of-approaches/
