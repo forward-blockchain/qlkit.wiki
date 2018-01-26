@@ -116,9 +116,11 @@ Instead you should do the following:
 
 ### If the query will be satisfied by the **Server**
 
-You should "lift" the search parameter into the global client state, making this a two-step process. So the steps are:
+You should "lift" the search parameter into the global client state, breaking this into a multi-step process. So the steps are:
+
 1. The component sends a transaction `[:widget/search-param-set! search-string]`
-2. The `remote` parser modifies the query to add parameters, and the whole thing is sent to the server.
+1. The search param is set in the global client state
+1. The `remote` parser modifies the query to add parameters to it, and the whole thing is sent to the server.
 
 ### If the query will be satisfied by the **Client Application State**
 
