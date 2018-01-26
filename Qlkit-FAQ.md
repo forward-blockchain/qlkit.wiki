@@ -110,7 +110,7 @@ The short answer is that your top-level component should have a union query of a
 
 # If Qlkit Queries are Static, How Do I Create a Search Box Component? Wouldn't It Need to Change a Parameter on the Query?
 
-So in our experience it is a bad idea to change the parameter of a component at runtime in these types of graph query systems. This is particularly true if the query is satisfied by the server: You end up in a world of pain if you're component parameter updates, and that triggers the client queries, and those trigger the server queries. Roughly, this is because complex data syncing edge cases arise when incorporating the eventual data provided by the server.
+So in our experience it is a bad idea to change the parameter of a component at runtime in these types of graph query systems. This is particularly true if the query is satisfied by the server: You end up in a world of pain if your component parameter updates, and that triggers the client queries, and those trigger the server queries. Roughly, this is because complex data syncing edge cases arise when incorporating the eventual data provided by the server.
 
 Instead you should do the following:
 
