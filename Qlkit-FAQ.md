@@ -122,7 +122,7 @@ You should "lift" the search parameter into the global client state, breaking th
 1. The search param is set in the global client state
 1. The `remote` parser modifies the query to add parameters to it, and the whole thing is sent to the server.
 
-(And the component is rerendered, [based on the rules we discussed earlier](https://github.com/forward-blockchain/qlkit/wiki/Qlkit-FAQ#when-a-qlkit-transaction-is-executed-what-parts-of-my-ui-will-rerender-will-the-server-get-queried-again))
+(And the UI component is then rerendered, [based on the rules we discussed earlier](https://github.com/forward-blockchain/qlkit/wiki/Qlkit-FAQ#when-a-qlkit-transaction-is-executed-what-parts-of-my-ui-will-rerender-will-the-server-get-queried-again))
 
 ### If the query will be satisfied by the **Client Application State**
 
