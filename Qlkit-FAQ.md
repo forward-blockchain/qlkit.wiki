@@ -107,3 +107,23 @@ The key to building apps in this model is "Keep components stupid, put all the s
 
 We are working on providing guidance on this (see https://github.com/forward-blockchain/qlkit/issues/2)
 The short answer is that your top-level component should have a union query of all routes, then you "put the brains in the parsers" so they only populate the parts of the query that are needed at any time. This is identical to the approach outlined here in the section "Routing with Union Queries": https://anmonteiro.com/2016/02/routing-in-om-next-a-catalog-of-approaches/
+
+# If Qlkit Queries are Static, How Do I Create a Search Box Component? Wouldn't It Need to Change a Parameter on the Query?
+
+So in our experience it is a bad idea to change the parameter of a component at runtime in these types of graph query systems. This is particularly true if the query is satisfied by the server: You end up in a world of pain if you're component parameter updates, and that triggers the client queries, and those trigger the server queries. Roughly, this is because complex data syncing edge cases arise when incorporating the eventual data provided by the server.
+
+Instead you should do the following:
+
+### If the query will be satisfied by the **Server**
+
+You should "lift" the search parameter into the global client state, making this a two-step process. So the steps are:
+1. The component sends a transaction `[:widget/search-param-set! search-string]`
+2. The `remote` parser modifies the query to add parameters, and the whole thing is sent to the server.
+
+### If the query will be satisfied by the **Client Application State**
+
+You can either use the same technique as for the server (i.e. have a specific global state value to hold the search term, then have a client-side parser for something like `:widget/by-search-param` which filters the data based on whetever the search term is) Or, you use can use a _brute force_ approach: Simply have the component fetch all the things and then you can filter them right inside the rendering function (optimally with memoization) which shouldn't be unreasonable, given that the client state is only going to have a limited amount of stuff in it anyway.
+
+![Fetch all the things](https://memegenerator.net/img/instances/500x/81183593/fetch-all-the-things.jpg) 
+
+Note that qlkit definitely assumes that "client compute cycles are cheap"... If this assumption turns out to be wrong in your use case, you may want to look at OmNext, which includes more features to optimize these sorts of scenarios.
