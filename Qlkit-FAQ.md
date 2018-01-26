@@ -87,7 +87,7 @@ We have now closed the circle: The context that was added to the query as it is 
 
 # Does Qlkit Support Automatic Normalization of Client State, Like Om Next?
 
-**No**, in qlkit you are responsible for performing your own normalization. However, we have expanded the parsing functionality so that it is easier normalize messages returned by the server, with our `sync` persing functionality.
+**No**, in qlkit you are responsible for performing your own normalization. However, we have expanded the parsing functionality so that it is easier normalize messages returned by the server, with our `sync` parsing functionality.
 
 # Does Qlkit Have a `set-query` Command for Updating Component Queries at Runtime?
 
