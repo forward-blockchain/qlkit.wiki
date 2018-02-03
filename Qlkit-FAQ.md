@@ -105,8 +105,7 @@ The key to building apps in this model is "Keep components stupid, put all the s
 
 # If Qlkit Queries are Static, How Do You Do Routing?
 
-We are working on providing guidance on this (see https://github.com/forward-blockchain/qlkit/issues/2)
-The short answer is that your top-level component should have a union query of all routes, then you "put the brains in the parsers" so they only populate the parts of the query that are needed at any time. This is identical to the approach outlined here in the section "Routing with Union Queries": https://anmonteiro.com/2016/02/routing-in-om-next-a-catalog-of-approaches/
+We have created an (example that has multiple heterogenous tabs with URL routing)[https://github.com/forward-blockchain/qlkit-routing-example] that should help explain the appropriate approach- The key is that info as to what the "current tab" is should be lifted into the app-state as an application-level concern so that it can be referenced by parsers to optimize rendering and server queries. Then, you "put the brains in the parsers" so they only populate the parts of the query that are needed at any time. This is identical to the approach outlined here in the section "Routing with Union Queries": https://anmonteiro.com/2016/02/routing-in-om-next-a-catalog-of-approaches/
 
 # If Qlkit Queries are Static, How Do I Create a Search Box Component? Wouldn't It Need to Change a Parameter on the Query?
 
