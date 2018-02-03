@@ -7,3 +7,5 @@
 Sample Apps:
 - [Fancy Todo List Demo](https://github.com/forward-blockchain/qlkit-todo-demo)
 - [Barebones Todo List Demo with Sablono](https://github.com/forward-blockchain/qlkit-todo-demo-raw)
+- [Mastermind Game](https://forward-blockchain.github.io/qlkit-mastermind-demo/index.html)
+- [Routing Example with Heterogenous Tabs](https://github.com/forward-blockchain/qlkit-routing-example)
